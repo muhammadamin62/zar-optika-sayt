@@ -7,7 +7,9 @@ const hits: Map<string, number[]> = (g.__hits ??= new Map())
 
 /** Ishonchli proksi (Caddy, nginx) qo'shgan oxirgi manzil. Undan oldingilarini mijoz o'zi yozishi mumkin. */
 export async function clientIp() {
-  const f = (await headers()).get('x-forwarded-for')
+  const h = await headers()
+  // Railway xaridorning manzilini alohida sarlavhada beradi, ro'yxat oxirida esa uning o'z proksisi turishi mumkin.
+  const f = (process.env.RAILWAY_ENVIRONMENT_ID && h.get('x-real-ip')) || h.get('x-forwarded-for')
   return f?.split(',').at(-1)?.trim().slice(0, 60) || ''
 }
 

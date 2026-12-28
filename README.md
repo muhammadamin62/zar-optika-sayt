@@ -37,7 +37,14 @@ Avval parol, keyin Telegramga kelgan 6 xonali kod. Kirgan qurilma 30 kun eslab q
 ## Muhim fayllar
 - `.env.local`: boshlang‘ich parol va Telegram bot tokeni. Hech kimga bermang
 
-## Internetga chiqarish
+## Internetga chiqarish (kompyutersiz, Railway)
+- Loyiha GitHub'dagi `main` dan yig‘iladi (`Dockerfile`), `scripts/server.mjs` ishga tushiradi
+- Disk (Volume) shart, joyi `/data`: baza, rasmlar va retseptlar shunda. Usiz sayt ataylab yonmaydi
+- O‘zgaruvchilar: `ADMIN_PASSWORD`, `TELEGRAM_BOT_TOKEN`. Ular faqat Railway'da yoziladi, GitHub'ga emas
+- Server ishlayotganda kompyuterdagi saytni yoqmang: ikkalasi bitta botni tinglay olmaydi
+- `boshlangich/`: birinchi yoqilishda bo‘sh diskka joylanadigan tovarlar
+
+## Boshqa serverga chiqarish
 - Faqat https bilan: sayt oldida Caddy yoki nginx tursin, u `X-Forwarded-For` va `X-Forwarded-Proto` ni o‘zi yozsin
 - `.env.local` da `SITE_URL=https://…` ni yozib, `npm run build` qiling
 
