@@ -1,0 +1,29 @@
+1:"$Sreact.fragment"
+2:"/zar-optika-sayt/ru/_next/static/chunks/0timy-8-l9wwo.js"
+3:I[39756,["$2"],"default"]
+4:I[37457,["$2"],"default"]
+5:"/zar-optika-sayt/ru/_next/static/chunks/2-ue40fbvxqhl.js"
+6:I[22016,["$2","$5"],""]
+7:I[34402,["$2"],"Scrolled"]
+e:I[97367,["$2"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$2"],"$14"]
+16:I[27201,["$2"],"IconMark"]
+:HL["/zar-optika-sayt/ru/_next/static/chunks/3p7rummalndzk.css","style"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"wrap prose","children":["$","div",null,{"className":"glass","children":[["$","h1",null,{"children":"Такой страницы нет"}],["$","p",null,{"children":"Возможно, ссылка устарела или товар снят с продажи."}],["$","p",null,{"children":["$","$L6",null,{"href":"/","className":"btn","children":"Смотреть оправы"}]}]]}]}],[["$","script","script-0",{"src":"/zar-optika-sayt/ru/_next/static/chunks/2-ue40fbvxqhl.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+a:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/zar-optika-sayt/ru/_next/static/chunks/3p7rummalndzk.css","precedence":"next"}],["$","script","script-0",{"src":"/zar-optika-sayt/ru/_next/static/chunks/0timy-8-l9wwo.js","async":true}]],["$","html",null,{"lang":"ru","data-scroll-behavior":"smooth","className":"jlh3nq_variable","children":["$","body",null,{"children":[["$","div",null,{"className":"scene","aria-hidden":"true","children":[["$","i",null,{}],["$","i",null,{}],["$","i",null,{}]]}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[["$","main",null,{"className":"wrap prose","children":["$","div",null,{"className":"glass","children":[["$","h1",null,{"children":"Такой страницы нет"}],["$","p",null,{"children":"Возможно, ссылка устарела или товар снят с продажи."}],["$","p",null,{"children":["$","$L6",null,{"href":"/","className":"btn","children":"Смотреть оправы"}]}]]}]}],[]]}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#fafbfc"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ZAR OPTIKA: оправы и линзы"}],["$","meta","1",{"name":"description","content":"Выберите оправу и линзы, сразу увидите цену и оформите заказ."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/zar-optika-sayt/ru/icon.svg?icon.1_46hef9cuwmb.svg","sizes":"any","type":"image/svg+xml"}],["$","link","4",{"rel":"apple-touch-icon","href":"/zar-optika-sayt/ru/apple-icon.png?apple-icon.36tx3op74yowt.png","sizes":"180x180","type":"image/png"}],["$","$L16","5",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"u":"$@18","b":"wE1CUjL5zQAlyitVSKpGM"}
+10:null
+9:300
+18:true
+9:C
+b:"$undefined"
+8:"$undefined"
+17:"$undefined"
+11:"$undefined"

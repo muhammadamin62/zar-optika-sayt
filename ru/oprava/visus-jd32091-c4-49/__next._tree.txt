@@ -1,0 +1,13 @@
+:HL["/zar-optika-sayt/ru/_next/static/chunks/3p7rummalndzk.css","style"]
+:HL["/zar-optika-sayt/ru/_next/static/chunks/19soeyojbu3zc.css","style"]
+:HL["/zar-optika-sayt/ru/_next/static/media/Involve_Bold-s.p.2jab9srswyz6h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/zar-optika-sayt/ru/_next/static/media/Involve_Medium-s.p.27j36r5i8s5mb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/zar-optika-sayt/ru/_next/static/media/Involve_Regular-s.p.3u_3daj8udse6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/zar-optika-sayt/ru/_next/static/media/Involve_SemiBold-s.p.3b90tk3u-s6cy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/zar-optika-sayt/rasm/6bfc9fa5ad79c58e4575cbc8-s.webp","image"]
+:HL["/zar-optika-sayt/rasm/96c72729130a61b51ac9cdd7-s.webp","image"]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"visus-jd32091-c4-49","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"oprava","h":262208,"c":"$Q3"}]]
+1:[["children",{"s":"(shop)","h":262176,"c":"$Q2"}]]
+0:{"b":"wE1CUjL5zQAlyitVSKpGM","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
