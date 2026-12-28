@@ -1,0 +1,4 @@
+:HL["/zar-optika-sayt/_next/static/chunks/3p7rummalndzk.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"jXtIsxUHgrD1CRa7QcNGZ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

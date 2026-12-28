@@ -1,0 +1,11 @@
+:HL["/zar-optika-sayt/_next/static/chunks/3p7rummalndzk.css","style"]
+:HL["/zar-optika-sayt/_next/static/chunks/19soeyojbu3zc.css","style"]
+:HL["/zar-optika-sayt/_next/static/media/Involve_Bold-s.p.2jab9srswyz6h.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/zar-optika-sayt/_next/static/media/Involve_Medium-s.p.27j36r5i8s5mb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/zar-optika-sayt/_next/static/media/Involve_Regular-s.p.3u_3daj8udse6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/zar-optika-sayt/_next/static/media/Involve_SemiBold-s.p.3b90tk3u-s6cy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"slug","t":"d","k":"tween-tw4005-23","s":[]},"h":131168,"c":"$Q4"}]]
+2:[["children",{"s":"oprava","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"(shop)","h":262240,"c":"$Q2"}]]
+0:{"b":"jXtIsxUHgrD1CRa7QcNGZ","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

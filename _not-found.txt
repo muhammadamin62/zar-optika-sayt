@@ -1,0 +1,27 @@
+1:"$Sreact.fragment"
+4:"/zar-optika-sayt/_next/static/chunks/0timy-8-l9wwo.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+a:I[97367,["$4"],"OutletBoundary"]
+b:"$Sreact.suspense"
+d:"ViewportBoundary"
+e:I[97367,["$4"],"$d"]
+10:"MetadataBoundary"
+11:I[97367,["$4"],"$10"]
+13:I[68027,["$4"],"default",1]
+:HL["/zar-optika-sayt/_next/static/chunks/3p7rummalndzk.css","style"]
+7:X
+8:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":["$L9",[["$","script","script-0",{"src":"/zar-optika-sayt/_next/static/chunks/2-ue40fbvxqhl.js","async":true,"nonce":"$undefined"}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":false,"v":null}}]]
+3:[["children",{"s":"/_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$7"},"c":"$Q8"}]]
+0:{"P":null,"c":["","_not-found"],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/zar-optika-sayt/_next/static/chunks/3p7rummalndzk.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/zar-optika-sayt/_next/static/chunks/0timy-8-l9wwo.js","async":true,"nonce":"$undefined"}]],"$L2"]}],"p":false,"v":null},"c":"$Q3"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$Le",null,{"children":"$Lf"}],["$","$L11",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":"$L12"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$13",[["$","link","0",{"rel":"stylesheet","href":"/zar-optika-sayt/_next/static/chunks/3p7rummalndzk.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"jXtIsxUHgrD1CRa7QcNGZ"}
+15:I[34402,["$4"],"Scrolled"]
+16:"/zar-optika-sayt/_next/static/chunks/2-ue40fbvxqhl.js"
+17:I[22016,["$4","$16"],""]
+7:C
+2:["$","html",null,{"lang":"uz","data-scroll-behavior":"smooth","className":"jlh3nq_variable","children":["$","body",null,{"children":[["$","div",null,{"className":"scene","aria-hidden":"true","children":[["$","i",null,{}],["$","i",null,{}],["$","i",null,{}]]}],["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":["$L14",[]],"forbidden":"$undefined","unauthorized":"$undefined"}],["$","$L15",null,{}]]}]}]
+9:["$","main",null,{"className":"wrap prose","children":["$","div",null,{"className":"glass","children":[["$","h1",null,{"children":"Bunday sahifa yo‘q"}],["$","p",null,{"children":"Havola eskirgan yoki tovar olib tashlangan bo‘lishi mumkin."}],["$","p",null,{"children":["$","$L17",null,{"href":"/","className":"btn","children":"Opravalarni ko‘rish"}]}]]}]}]
+14:["$","main",null,{"className":"wrap prose","children":["$","div",null,{"className":"glass","children":[["$","h1",null,{"children":"Bunday sahifa yo‘q"}],["$","p",null,{"children":"Havola eskirgan yoki tovar olib tashlangan bo‘lishi mumkin."}],["$","p",null,{"children":["$","$L17",null,{"href":"/","className":"btn","children":"Opravalarni ko‘rish"}]}]]}]}]
+f:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#fafbfc"}]]
+18:I[27201,["$4"],"IconMark"]
+c:null
+12:[["$","title","0",{"children":"ZAR OPTIKA: opravalar va linzalar"}],["$","meta","1",{"name":"description","content":"Oprava va linza tanlang, narxini darhol ko‘ring va buyurtma bering."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"icon","href":"/zar-optika-sayt/icon.svg?icon.1_46hef9cuwmb.svg","sizes":"any","type":"image/svg+xml"}],["$","link","4",{"rel":"apple-touch-icon","href":"/zar-optika-sayt/apple-icon.png?apple-icon.36tx3op74yowt.png","sizes":"180x180","type":"image/png"}],["$","$L18","5",{}]]
