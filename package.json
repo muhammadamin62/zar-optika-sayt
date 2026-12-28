@@ -1,0 +1,30 @@
+{
+  "name": "ochki-dokon",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "namuna": "node scripts/namuna.ts",
+    "tovarlar": "node scripts/tovarlar.ts",
+    "tiklash": "node --env-file-if-exists=.env.local scripts/tiklash.ts",
+    "kod": "node --env-file-if-exists=.env.local scripts/kirish.ts kod",
+    "parol": "node --env-file-if-exists=.env.local scripts/kirish.ts parol"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "read-excel-file": "^9.3.32",
+    "typescript": "^7.1.2"
+  },
+  "type": "module"
+}

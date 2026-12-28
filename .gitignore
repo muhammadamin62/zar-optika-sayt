@@ -1,0 +1,10 @@
+node_modules/
+.next/
+data/
+.env.local
+next-env.d.ts
+*.tsbuildinfo
+tovarlar/
+.claude/settings.local.json
+.env*
+!.env.example
