@@ -3,6 +3,8 @@ import { spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 
+// Hosting: oddiy sozlamalar va maxfiy kalitlar kod papkasidan tashqarida, alohida fayllarda turadi.
+for (const f of ['../sozlama.env', '../maxfiy.env']) if (existsSync(f)) process.loadEnvFile(f)
 const env = { ...process.env }
 const disk = env.RAILWAY_VOLUME_MOUNT_PATH
 if (env.RAILWAY_ENVIRONMENT_ID && !disk) {
@@ -22,6 +24,7 @@ if (bosh && existsSync('boshlangich/dokon.db')) {
   cpSync('boshlangich/dokon.db', path.join(env.DATA_DIR, 'dokon.db'))
   console.log('Birinchi ishga tushirish: tovarlar joylandi.')
 }
-const sayt = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', env.PORT || '3000'], { stdio: 'inherit', env })
+process.send?.('ready')
+const sayt = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-p', env.PORT || '3000', ...(env.INSTANCE_HOST ? ['-H', env.INSTANCE_HOST] : [])], { stdio: 'inherit', env })
 for (const s of ['SIGTERM', 'SIGINT']) process.on(s, () => sayt.kill(s))
 sayt.on('exit', (code) => process.exit(code ?? 0))
