@@ -1,5 +1,5 @@
 // Katalog so'rovlari: filtr, qidiruv, bir modelning boshqa ranglari va o'xshash opravalar.
-import { COLORS, FACES, GENDERS, has, KINDS, PRICE_RANGES, SHAPES, SIZES, sizeOf, type Color, type Shape } from './const.ts'
+import { COLORS, FACES, GENDERS, has, isFor, KINDS, PRICE_RANGES, SHAPES, SIZES, sizeOf, type Color, type Shape } from './const.ts'
 import { all, FRAME_CARD_SQL, type Frame, type FrameCard, type Lens } from './db.ts'
 import { discount, frameTitle, matchWord, type CardData } from './frame.ts'
 import { RU } from './ru.ts'
@@ -65,7 +65,7 @@ export function findFrames(q: Query): Item[] {
   const range = q.narx ? PRICE_RANGES[q.narx] : null
   const list = shelf(words.sql, ...words.args).filter((f) =>
     (!q.tur || f.kind === q.tur)
-    && (!q.jins || f.gender === q.jins || (q.jins !== 'bola' && f.gender === 'uniseks'))
+    && (!q.jins || isFor(f, q.jins))
     && (!q.uslub || f.style === q.uslub)
     && (!q.shakl || f.shape === q.shakl)
     && (!face || face.includes(f.shape))
@@ -110,7 +110,7 @@ export function showcase(t: T): CardData[] {
 /** Bosh sahifa bo'limlari. Uslublar tanlangan yuz va bo'limga qarab sanaladi: bosilsa, albatta oprava chiqadi. */
 export function overview(q: Record<string, string> = {}) {
   const list = shelf().filter((f) => f.stock > 0)
-  const inTab = (f: Item) => (q.tur ? f.kind === q.tur : f.kind === 'optik') && (q.jins ? f.gender === q.jins || (q.jins !== 'bola' && f.gender === 'uniseks') : f.gender !== 'bola')
+  const inTab = (f: Item) => (q.tur ? f.kind === q.tur : f.kind === 'optik') && (q.jins ? isFor(f, q.jins) : f.gender !== 'bola')
   /** Yuz almashganda tanlangan uslub shu yuzga to'g'ri kelmasa, uni olib tashlash kerak. */
   const goes = (yuz: string) => !q.uslub || list.some((f) => f.style === q.uslub && inTab(f) && FACES[yuz].shapes.includes(f.shape))
   const face = (fit: (f: Item) => boolean) => ({ count: list.filter(fit).length, image: list.find((f) => fit(f) && f.image)?.image ?? null })

@@ -47,8 +47,15 @@ export const GENDERS = {
   ayol: 'Ayollar uchun',
   erkak: 'Erkaklar uchun',
   bola: 'Bolalar uchun',
+  kompyuter: 'Anti kompyuter',
 } as const
 export type Gender = keyof typeof GENDERS
+/**
+ * Oprava "Kim uchun" bo'limiga tushadimi. "Hammaga" va "Anti kompyuter" ayollarda ham, erkaklarda ham ko'rinadi.
+ * "Anti kompyuter" bo'limiga egasi shu nomli uslub bergan opravalar ham kiradi.
+ */
+export const isFor = (f: { gender: string; style: string }, who: string) =>
+  f.gender === who || (who === 'kompyuter' ? f.style === 'anti-komputer' : who !== 'bola' && (f.gender === 'uniseks' || f.gender === 'kompyuter'))
 
 // Yuz shakliga qarab qaysi oprava shakllari ko'rsatiladi.
 export const FACES: Record<string, { label: string; shapes: Shape[] }> = {

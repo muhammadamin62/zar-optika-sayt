@@ -25,7 +25,7 @@ const STEPS = [
 /** Katalog bo'limlari: kalit va qiymat manzildagi parametr bilan bir xil. */
 const TABS: { label: string; key?: 'jins' | 'tur'; value?: string }[] = [
   { label: 'Hammasi' }, { label: 'Ayollar', key: 'jins', value: 'ayol' }, { label: 'Erkaklar', key: 'jins', value: 'erkak' },
-  { label: 'Bolalar', key: 'jins', value: 'bola' }, { label: 'Quyoshdan himoya', key: 'tur', value: 'quyosh' },
+  { label: 'Bolalar', key: 'jins', value: 'bola' }, { label: 'Anti kompyuter', key: 'jins', value: 'kompyuter' }, { label: 'Quyoshdan himoya', key: 'tur', value: 'quyosh' },
 ]
 
 export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

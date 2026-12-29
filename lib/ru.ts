@@ -12,6 +12,7 @@ export const RU: Record<string, string> = {
   'Opravalarni ko‘rish': 'Смотреть оправы', 'Menga qo‘ng‘iroq qiling': 'Позвоните мне', 'Yangi model': 'Новая модель', '{nom} sahifasini ochish': 'Открыть страницу {nom}', 'Linza tanlash': 'Выбрать линзы',
   'Kichik yuzga mos, yengil va qulay gardishlar.': 'Лёгкие и удобные оправы для маленького лица.', 'Tayyor quyosh ko‘zoynaklari, xohlasangiz retseptli linza bilan.': 'Готовые солнцезащитные очки, при желании с линзами по рецепту.',
   'Yuzingiz qaysi biriga o‘xshaydi?': 'На какое лицо похоже ваше?', 'Sochingizni yig‘ib, oynaga to‘g‘ri qarang va o‘xshaganini bosing. Sizga yarashadigan opravalar qoladi.': 'Уберите волосы, посмотрите прямо в зеркало и нажмите на похожее. Останутся оправы, которые вам подойдут.',
+  'Anti kompyuter': 'Антикомпьютерные',
   // Kamera bilan yuz shakli
   'Kamera bilan aniqlash': 'Определить по камере',
   'Yuz shaklini aniqlash': 'Определение формы лица',
