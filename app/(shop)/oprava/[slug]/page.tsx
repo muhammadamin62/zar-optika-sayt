@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { styles } from '@/lib/styles.ts'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { CallMe } from '@/components/CallMe.tsx'
@@ -9,7 +10,7 @@ import { LensPicker } from '@/components/LensPicker.tsx'
 import { ShareButton } from '@/components/ShareButton.tsx'
 import { SizeGuide } from '@/components/SizeGuide.tsx'
 import { facesFor, related, shopFrame, shopLenses, titleOf } from '@/lib/catalog.ts'
-import { COLORS, FACES, GENDERS, KINDS, SHAPES, STYLES } from '@/lib/const.ts'
+import { COLORS, FACES, GENDERS, KINDS, SHAPES } from '@/lib/const.ts'
 import { all, type FrameImage } from '@/lib/db.ts'
 import { discount, frameTitle } from '@/lib/frame.ts'
 import { getT } from '@/lib/til-server.ts'
@@ -37,6 +38,7 @@ export default async function FramePage({ params }: Props) {
   const sun = f.kind === 'quyosh'
   const { colors, family, similar } = related(f, t)
   const off = discount(f.price, f.old_price)
+  const style = styles()[f.style]
   return (
     <div className="wrap">
       <div className="product">
@@ -70,7 +72,7 @@ export default async function FramePage({ params }: Props) {
           <dl className="specs">
             {sun && <div><dt>{t('Turi')}</dt><dd>{t(KINDS.quyosh)}</dd></div>}
             <div><dt>{t('Shakli')}</dt><dd>{t(SHAPES[f.shape])}</dd></div>
-            {f.style && <div><dt>{t('Uslubi')}</dt><dd><Link href={`/?uslub=${f.style}#royxat`}>{t(STYLES[f.style].label)}</Link></dd></div>}
+            {style && <div><dt>{t('Uslubi')}</dt><dd><Link href={`/?uslub=${f.style}#royxat`}>{t.own(style.label, style.label_ru)}</Link></dd></div>}
             <div><dt>{t('Rangi')}</dt><dd><i className="dot" style={{ background: COLORS[f.color].hex }} />{t(COLORS[f.color].label)}</dd></div>
             {f.material && <div><dt>{t('Materiali')}</dt><dd>{t(f.material)}</dd></div>}
             <div><dt>{t('Kim uchun')}</dt><dd>{t(GENDERS[f.gender])}</dd></div>

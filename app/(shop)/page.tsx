@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { styles as allStyles } from '@/lib/styles.ts'
 import { CallMe } from '@/components/CallMe.tsx'
 import { CatalogTools } from '@/components/CatalogTools.tsx'
 import { FaceStrip } from '@/components/FaceStrip.tsx'
@@ -75,7 +76,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           <Glider at={tabAt} />
           {TABS.map((tab) => <Link key={tab.label} href={tabHref(tab)} scroll={false} aria-current={(tab.value ?? '') === tabAt ? 'page' : undefined}>{t(tab.label)}</Link>)}
         </nav>
-        <CatalogTools query={query} found={cards.length} sale={sale} />
+        <CatalogTools query={query} found={cards.length} sale={sale} styles={Object.values(allStyles()).map((s) => [s.key, t.own(s.label, s.label_ru)])} />
         <div className="shapes" role="group" aria-label={t('Oprava shakli')}>
           <Glider at={query.shakl ?? ''} />
           {(Object.keys(SHAPES) as Shape[]).map((s) => (

@@ -212,3 +212,4 @@ details form { margin-top: 8px; }
   .table { font-size: 15px; }
   .chart-plot { margin-left: 58px; height: 180px; }
 }
+.title-acts { display: flex; flex-wrap: wrap; gap: 10px; }

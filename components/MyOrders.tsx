@@ -13,10 +13,11 @@ export function RememberOrder(o: MyOrder) {
   return null
 }
 
-export function MyOrders() {
+/** `known`: raqam bilan kirilganda tepada chiqqan buyurtmalar, ular bu yerda takrorlanmaydi. */
+export function MyOrders({ known }: { known: string[] }) {
   const t = useT()
   const router = useRouter()
-  const list = useMyOrders()
+  const list = useMyOrders().filter((o) => !known.includes(o.token))
   const [state, setState] = useState<FormResult>({})
   const [busy, start] = useTransition()
   const [states, setStates] = useState<Record<string, OrderState>>({})
@@ -48,7 +49,7 @@ export function MyOrders() {
   }
   const invalid = (f: string) => (state.field === f ? { 'aria-invalid': true, 'aria-describedby': 'topish-xato' } : {})
   return (
-    <div className="my-orders">
+    <>
       {list.length > 0 && (
         <section className="glass box">
           <h2>{t('Shu telefondan berilgan')}</h2>
@@ -76,6 +77,6 @@ export function MyOrders() {
           <button className="btn btn-main" disabled={busy}>{t(busy ? 'Qidirilmoqda…' : 'Buyurtmani topish')}</button>
         </form>
       </section>
-    </div>
+    </>
   )
 }

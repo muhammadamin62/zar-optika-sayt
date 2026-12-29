@@ -4,6 +4,7 @@ import { after } from 'next/server'
 import { addCall, sendCall } from '@/lib/calls.ts'
 import { has, OWN_LENS, payState, phoneNorm, RX_MODES, STATUSES, type Rx, type RxMode } from '@/lib/const.ts'
 import { all, now, one, paidSum, run, tx, type Frame, type Lens, type Order } from '@/lib/db.ts'
+import { askCode, cancelCode, enter, guest, guestChat, leave } from '@/lib/guest.ts'
 import { deleteRxImage, ImageError, saveRxImage } from '@/lib/images.ts'
 import { tooMany, tooOften } from '@/lib/limit.ts'
 import { readRx } from '@/lib/rx.ts'
@@ -78,6 +79,8 @@ export async function createOrder(form: FormData): Promise<OrderResult> {
   if ((await tooMany('order', 8, 30)) || tooOften('order', 60, 60)) return fail('Bu manzildan juda ko‘p buyurtma keldi. Birozdan keyin urinib ko‘ring.')
 
   const files: string[] = []
+  // Raqami tasdiqlangan xaridorga holat o'zgarishi Telegramga o'zi boradi.
+  const chat = (await guest()) === phone ? guestChat(phone) : ''
   const token = randomBytes(18).toString('base64url')
   try {
     for (const l of lines) files.push(l.photo ? await saveRxImage(l.photo) : '')
@@ -88,6 +91,7 @@ export async function createOrder(form: FormData): Promise<OrderResult> {
         token, requestId, name, phone, delivery, address, text(form, 'comment', 500), total, t.lang, at,
       )
       const orderId = Number(r.lastInsertRowid)
+      if (chat) run('UPDATE orders SET customer_chat = ?, told_status = status WHERE id = ?', chat, orderId)
       lines.forEach((l, i) =>
         run(
           `INSERT INTO order_items(order_id, frame_id, frame_name, frame_price, lens_name, lens_price, rx_mode, rx, rx_file, sale) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -139,6 +143,25 @@ export async function findOrder(form: FormData): Promise<FormResult & { token?: 
   const o = one<{ token: string }>('SELECT token FROM orders WHERE id = ? AND phone = ?', no - 1000, phone)
   return o ? { ok: t('Topildi'), token: o.token } : { error: t('Bunday buyurtma topilmadi. Raqam va telefonni tekshiring.') }
 }
+
+/** Raqam bilan kirish. Javob hamma uchun bir xil: raqam bizda bor-yo'qligi aytilmaydi. */
+export async function guestPhone(form: FormData): Promise<FormResult> {
+  const t = await getT()
+  const phone = phoneNorm(text(form, 'phone', 30))
+  if (!phone) return { error: t('Telefon raqamni to‘liq yozing, masalan 90 123 45 67.'), field: 'phone' }
+  if ((await tooMany('kirish', 10, 10)) || tooOften(`kirish:${phone}`, 5, 30) || tooOften('kirish', 200, 60)) return { error: t('Juda ko‘p urinish. Birozdan keyin qayta urinib ko‘ring.') }
+  after(await askCode(phone, t.lang))
+  return {}
+}
+export async function guestCode(form: FormData): Promise<FormResult> {
+  const t = await getT()
+  if (await tooMany('kod', 20, 10)) return { error: t('Juda ko‘p urinish. Birozdan keyin qayta urinib ko‘ring.') }
+  const r = await enter(text(form, 'code', 12))
+  if (r === 'ok') return {}
+  return { error: t(r === 'xato' ? 'Kod noto‘g‘ri. Oxirgi kelgan kodni yozing.' : 'Kod eskirdi. Raqamingizni qaytadan yozing.'), field: r }
+}
+export async function guestRestart() { await cancelCode() }
+export async function guestLeave() { await leave() }
 
 export type OrderState = { token: string; status: string; pay: string; payKey: string; ready: boolean }
 /** "Buyurtmam" ro'yxati uchun: shu telefonda saqlangan maxfiy kalitlar bo'yicha holat va to'lov. */

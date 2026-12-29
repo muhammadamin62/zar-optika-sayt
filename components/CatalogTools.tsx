@@ -1,14 +1,14 @@
 'use client'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, useTransition } from 'react'
-import { COLORS, FACES, GENDERS, KINDS, PRICE_RANGES, SHAPES, SIZES, STYLES, type Color, type Gender, type Kind, type Shape, type Size, type Style } from '@/lib/const.ts'
+import { COLORS, FACES, GENDERS, KINDS, PRICE_RANGES, SHAPES, SIZES, type Color, type Gender, type Kind, type Shape, type Size } from '@/lib/const.ts'
 import { Icon } from './Icon.tsx'
 import { useT } from './Til.tsx'
 
 type Query = Record<string, string>
 const SORTS: Record<string, string> = { arzon: 'Avval arzoni', qimmat: 'Avval qimmati' }
 const FIELDS: { key: string; label: string; any: string; options: [string, string][] }[] = [
-  { key: 'uslub', label: 'Uslub', any: 'Hammasi', options: Object.entries(STYLES).map(([k, v]) => [k, v.label]) },
+  { key: 'uslub', label: 'Uslub', any: 'Hammasi', options: [] },
   { key: 'rang', label: 'Rang', any: 'Hammasi', options: Object.entries(COLORS).map(([k, v]) => [k, v.label]) },
   { key: 'olcham', label: 'Kattaligi', any: 'Hammasi', options: Object.entries(SIZES).map(([k, v]) => [k, v.label]) },
   { key: 'narx', label: 'Narx, so‘m', any: 'Hammasi', options: Object.entries(PRICE_RANGES).map(([k, v]) => [k, v.label]) },
@@ -16,11 +16,11 @@ const FIELDS: { key: string; label: string; any: string; options: [string, strin
 ]
 /** Tanlangan filtrning odam o'qiydigan nomi. */
 const LABEL: Record<string, (v: string) => string> = {
-  q: (v) => `“${v}”`, tur: (v) => KINDS[v as Kind], uslub: (v) => STYLES[v as Style].label, yuz: (v) => FACES[v].label, shakl: (v) => SHAPES[v as Shape], jins: (v) => GENDERS[v as Gender], rang: (v) => COLORS[v as Color].label,
+  q: (v) => `“${v}”`, tur: (v) => KINDS[v as Kind], uslub: (v) => v, yuz: (v) => FACES[v].label, shakl: (v) => SHAPES[v as Shape], jins: (v) => GENDERS[v as Gender], rang: (v) => COLORS[v as Color].label,
   olcham: (v) => SIZES[v as Size].label, narx: (v) => PRICE_RANGES[v].label, chegirma: () => 'Chegirmada',
 }
 
-export function CatalogTools({ query, found, sale }: { query: Query; found: number; sale: boolean }) {
+export function CatalogTools({ query, found, sale, styles }: { query: Query; found: number; sale: boolean; styles: [string, string][] }) {
   const t = useT()
   const router = useRouter()
   const [busy, start] = useTransition()
@@ -41,6 +41,7 @@ export function CatalogTools({ query, found, sale }: { query: Query; found: numb
     timer.current = window.setTimeout(() => set({ q: v.trim() }), 300)
   }
   const chosen = Object.keys(query).filter((k) => k in LABEL)
+  const nameOf = (k: string) => (k === 'uslub' ? styles.find(([v]) => v === query.uslub)?.[1] ?? '' : LABEL[k](query[k]))
   const inFields = FIELDS.filter((f) => query[f.key]).length
 
   return (
@@ -59,7 +60,7 @@ export function CatalogTools({ query, found, sale }: { query: Query; found: numb
             <span>{t(f.label)}</span>
             <select value={query[f.key] ?? ''} onChange={(e) => set({ [f.key]: e.target.value })}>
               <option value="">{t(f.any)}</option>
-              {f.options.map(([v, l]) => <option key={v} value={v}>{t(l)}{f.key === 'olcham' && `, ${t(SIZES[v as Size].hint)}`}</option>)}
+              {(f.key === 'uslub' ? styles : f.options).map(([v, l]) => <option key={v} value={v}>{t(l)}{f.key === 'olcham' && `, ${t(SIZES[v as Size].hint)}`}</option>)}
             </select>
           </label>
         ))}
@@ -68,7 +69,7 @@ export function CatalogTools({ query, found, sale }: { query: Query; found: numb
         <div className="found">
           <p role="status">{t('{n} ta topildi', { n: found })}</p>
           {chosen.map((k) => (
-            <button key={k} type="button" className="chip" aria-label={t('{nom} filtrini olib tashlash', { nom: t(LABEL[k](query[k])) })} onClick={() => set({ [k]: '' })}>{t(LABEL[k](query[k]))}<Icon name="close" size={16} /></button>
+            <button key={k} type="button" className="chip" aria-label={t('{nom} filtrini olib tashlash', { nom: t(nameOf(k)) })} onClick={() => set({ [k]: '' })}>{t(nameOf(k))}<Icon name="close" size={16} /></button>
           ))}
           {chosen.length > 1 && <button type="button" className="link" onClick={() => set(Object.fromEntries(chosen.map((k) => [k, ''])))}>{t('Hammasini tozalash')}</button>}
         </div>

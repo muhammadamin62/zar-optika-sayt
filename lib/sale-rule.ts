@@ -1,5 +1,5 @@
 // Chegirma qoidasi. Bazaga bog'liq emas: admin formasidagi oldindan ko'rish ham, serverdagi narx ham shu yerdan hisoblanadi.
-import { GENDERS, KINDS, SHAPES, STYLES } from './const.ts'
+import { GENDERS, KINDS, SHAPES } from './const.ts'
 
 export type SaleKind = 'foiz' | 'sum'
 export const TARGETS = {
@@ -13,8 +13,8 @@ export const TARGETS = {
   linza: 'Linzalar',
 } as const
 export type Target = keyof typeof TARGETS
-/** Qiymati ro'yxatdan tanlanadigan nishonlar. */
-export const TARGET_VALUES: Partial<Record<Target, Record<string, string | { label: string }>>> = { tur: KINDS, kim: GENDERS, shakl: SHAPES, uslub: STYLES }
+/** Qiymati ro'yxatdan tanlanadigan nishonlar. Uslublar bazada turadi, ularni chaqirgan joy o'zi qo'shadi. */
+export const TARGET_VALUES: Partial<Record<Target, Record<string, string | { label: string }>>> = { tur: KINDS, kim: GENDERS, shakl: SHAPES }
 
 export type Sale = {
   id: number; name: string; name_ru: string; kind: SaleKind; value: number; target: Target; target_value: string

@@ -5,7 +5,7 @@ import { after } from 'next/server'
 import { cancelLogin, checkPassword, endOthers, endSession, enterCode, hashPassword, isAdmin, login as start, requireAdmin, warn, weakPassword } from '@/lib/auth.ts'
 import { snapshot } from '@/lib/backup.ts'
 import { finishCall } from '@/lib/calls.ts'
-import { COLORS, GENDERS, has, KINDS, money, phoneNorm, SHAPES, STYLES } from '@/lib/const.ts'
+import { COLORS, GENDERS, has, KINDS, money, phoneNorm, SHAPES } from '@/lib/const.ts'
 import { all, one, paidSum, PUBLIC_KEYS, run, setSetting, settings, tx, type OrderItem } from '@/lib/db.ts'
 import { BULK, bulkFrames, changeStock, writeFrame, type BulkOp } from '@/lib/goods.ts'
 import { deleteFrameImage, ImageError } from '@/lib/images.ts'
@@ -15,6 +15,8 @@ import { addPayment, advance, back, cancel, getOrder, log, reopen, Stop } from '
 import { readRx } from '@/lib/rx.ts'
 import { fromLocal, saleIds, type Target } from '@/lib/sale-rule.ts'
 import { dropSale, getSale, toggleSale, writeSale } from '@/lib/sales.ts'
+import { ownerCode } from '@/lib/guest.ts'
+import { dropStyle, saveStyle, styles } from '@/lib/styles.ts'
 import { notifyOrder, orderChanged, sendTest } from '@/lib/telegram.ts'
 
 export type Result = { ok?: string; error?: string }
@@ -136,6 +138,15 @@ export const resendTelegram = async (f: FormData) =>
     return s === 'yuborildi' ? { ok: 'Telegramga yuborildi.' } : { error: s === 'ulanmagan' ? 'Bot hali ulanmagan. Sozlamalar bo‘limiga qarang.' : s }
   })
 
+/** Telegrami yo'q xaridorga: "Buyurtmam" sahifasiga kirish kodi. */
+export const giveCode = async (f: FormData) => {
+  await requireAdmin()
+  const o = getOrder(orderId(f))
+  const code = ownerCode(o.phone)
+  log(o.id, 'Mijozga saytga kirish kodi berildi')
+  return { ok: `Kod: ${code}. Uni faqat shu raqamga qo‘ng‘iroq qilib ayting, 30 daqiqa ishlaydi.` }
+}
+
 export const closeCall = async (f: FormData) =>
   guard(async () => {
     await finishCall(int(f, 'id') ?? 0)
@@ -163,7 +174,7 @@ export async function saveFrame(f: FormData): Promise<Result> {
     const photos = f.getAll('photos').filter((p): p is File => p instanceof File && p.size > 0)
     if (photos.length > 8) throw new Stop('Bir martada 8 tagacha rasm yuklang.')
     const saved = await writeFrame(id, {
-      name, price, old_price: old, stock, shape, color, gender, kind, style: has(STYLES, style) ? style : '', name_ru: str(f, 'name_ru', 80), description_ru: str(f, 'description_ru', 2000), brand: str(f, 'brand', 60), code: str(f, 'code', 40), material: str(f, 'material', 60),
+      name, price, old_price: old, stock, shape, color, gender, kind, style: has(styles(), style) ? style : '', name_ru: str(f, 'name_ru', 80), description_ru: str(f, 'description_ru', 2000), brand: str(f, 'brand', 60), code: str(f, 'code', 40), material: str(f, 'material', 60),
       description: str(f, 'description', 2000), active: f.get('active') ? 1 : 0,
       lens_width: size('lens_width', 'Linza eni', 30, 75), bridge: size('bridge', 'Ko‘prik', 8, 35), temple: size('temple', 'Oyoqcha', 80, 170),
     }, photos)
@@ -218,6 +229,11 @@ export const deleteSamples = async (_: FormData) =>
     const l = Number(run('DELETE FROM lenses WHERE sample = 1').changes)
     return { ok: `${n} ta namuna oprava va ${l} ta namuna linza o‘chirildi.` }
   })
+
+// ---------- Uslublar ----------
+export const writeStyle = async (f: FormData) =>
+  guard(() => ({ ok: saveStyle(str(f, 'key', 50), { label: str(f, 'label', 24), label_ru: str(f, 'label_ru', 24), hint: str(f, 'hint', 60), hint_ru: str(f, 'hint_ru', 60) }) }))
+export const removeStyle = async (f: FormData) => guard(() => ({ ok: dropStyle(str(f, 'key', 50)) }))
 
 // ---------- Chegirmalar ----------
 export async function saveSale(f: FormData): Promise<Result> {

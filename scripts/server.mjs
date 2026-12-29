@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 
+process.umask(0o077) // baza, rasmlar va nusxalarni shu hostingdagi boshqa foydalanuvchilar o'qiy olmaydi
 // Hosting: oddiy sozlamalar va maxfiy kalitlar kod papkasidan tashqarida, alohida fayllarda turadi.
 for (const f of ['../sozlama.env', '../maxfiy.env']) if (existsSync(f)) process.loadEnvFile(f)
 const env = { ...process.env }

@@ -117,7 +117,7 @@ export function ownerCopy(): { name: string; body: Buffer } {
     db().prepare('VACUUM INTO ?').run(file)
     const d = new DatabaseSync(file)
     try {
-      d.exec(`DELETE FROM sessions; DELETE FROM login_codes; DELETE FROM login_fails; DELETE FROM devices; DELETE FROM settings WHERE key = 'admin_hash'; VACUUM;`)
+      d.exec(`DELETE FROM sessions; DELETE FROM login_codes; DELETE FROM login_fails; DELETE FROM devices; DELETE FROM guest_sessions; DELETE FROM guest_codes; DELETE FROM settings WHERE key = 'admin_hash'; VACUUM;`)
     } finally { d.close() }
     return { name: `dokon-${stamp()}.db.gz`, body: gzipSync(readFileSync(file)) }
   } finally {

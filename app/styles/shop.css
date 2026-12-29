@@ -284,6 +284,7 @@
 .my-orders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; margin-top: 24px; max-width: 900px; }
 .box { padding: 26px; }
 .box h2 { font-size: 22px; margin-bottom: 16px; }
+.box .guest { display: flex; justify-content: space-between; gap: 12px; margin: -6px 0 14px; }
 .box li a { display: flex; justify-content: space-between; gap: 16px; padding: 14px 16px; border-radius: 16px; color: var(--ink); text-decoration: none; background: rgb(255 255 255 / 0.65); }
 .box li + li { margin-top: 8px; }
 .box li a:hover { background: #fff; }

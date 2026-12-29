@@ -1,7 +1,7 @@
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'
-import type { Color, Gender, Kind, RxMode, Shape, Status, Style } from './const.ts'
+import { FIRST_STYLES, type Color, type Gender, type Kind, type RxMode, type Shape, type Status, type Style } from './const.ts'
 import { DATA_DIR, DB_FILE, rescue } from './safe.ts'
 
 export { DATA_DIR }
@@ -139,6 +139,27 @@ CREATE TABLE IF NOT EXISTS login_codes (
   msg INTEGER NOT NULL DEFAULT 0,
   expires_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS styles (
+  key TEXT PRIMARY KEY,
+  label TEXT NOT NULL,
+  label_ru TEXT NOT NULL DEFAULT '',
+  hint TEXT NOT NULL DEFAULT '',
+  hint_ru TEXT NOT NULL DEFAULT '',
+  sort INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS guests (phone TEXT PRIMARY KEY, chat TEXT NOT NULL, at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS guest_codes (
+  id TEXT PRIMARY KEY,
+  hash TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  code TEXT NOT NULL DEFAULT '',
+  tries INTEGER NOT NULL DEFAULT 0,
+  chat TEXT NOT NULL DEFAULT '',
+  lang TEXT NOT NULL DEFAULT 'uz',
+  expires_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS guest_sessions (hash TEXT PRIMARY KEY, phone TEXT NOT NULL, seen_at INTEGER NOT NULL, expires_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS orders_phone ON orders(phone, id);
 CREATE TABLE IF NOT EXISTS login_fails (who TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS devices (hash TEXT PRIMARY KEY, at INTEGER NOT NULL);
 `
@@ -173,6 +194,8 @@ export function db(): DatabaseSync {
     for (const [table, col, type] of ADDED)
       if (!d.prepare('SELECT 1 FROM pragma_table_info(?) WHERE name = ?').get(table, col))
         d.exec(`ALTER TABLE ${table} ADD COLUMN ${col} ${type}`)
+    if (!d.prepare('SELECT 1 FROM styles LIMIT 1').get())
+      Object.entries(FIRST_STYLES).forEach(([key, s], i) => d.prepare('INSERT INTO styles(key, label, hint, sort) VALUES(?, ?, ?, ?)').run(key, s.label, s.hint, i))
     g.__dokonDb = d
   }
   return g.__dokonDb

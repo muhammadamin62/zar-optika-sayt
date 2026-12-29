@@ -7,7 +7,7 @@ import { requireAdmin } from '@/lib/auth.ts'
 import { dateView, hello, money, NEXT_HINT, phoneView, prepay, rxLines, STATUSES, type Rx } from '@/lib/const.ts'
 import { undoSum } from '@/lib/orders.ts'
 import { all, one, orderNo, type Order, type OrderItem } from '@/lib/db.ts'
-import { addMoney, advanceOrder, backOrder, cancelOrder, deletePayment, reopenOrder, resendTelegram, saveItemRx, saveOrder } from '../../../actions.ts'
+import { addMoney, advanceOrder, backOrder, cancelOrder, deletePayment, giveCode, reopenOrder, resendTelegram, saveItemRx, saveOrder } from '../../../actions.ts'
 
 type Pay = { id: number; amount: number; created_at: string }
 export default async function OrderAdmin({ params }: { params: Promise<{ id: string }> }) {
@@ -46,6 +46,7 @@ export default async function OrderAdmin({ params }: { params: Promise<{ id: str
           {o.comment && <p>Mijoz izohi: {o.comment}</p>}
           {o.lang === 'ru' && <p>Mijoz saytni ruscha ochgan.</p>}
           {o.customer_chat && <p>Mijoz holatni Telegramdan kuzatyapti, har o‘zgarishda xabar oladi.</p>}
+          <ActionForm action={giveCode} label="Saytga kirish kodini berish" button="link">{hid}</ActionForm>
         </section>
 
         {items.map((i) => {

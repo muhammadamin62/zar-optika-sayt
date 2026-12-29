@@ -16,15 +16,15 @@ export type Shape = keyof typeof SHAPES
 export const KINDS = { optik: 'Optik ko‘zoynak', quyosh: 'Quyoshdan himoya' } as const
 export type Kind = keyof typeof KINDS
 
-/** Opravaning uslubi: odam yuz shaklidan keyin kiyinishiga mosini tanlaydi. */
-export const STYLES = {
+/** Boshlang'ich uslublar. Bazaga bir marta yoziladi, keyin ro'yxatni egasi admin panelda yuritadi (lib/styles.ts). */
+export const FIRST_STYLES = {
   klassik: { label: 'Klassik', hint: 'Har kiyimga yarashadi' },
   ish: { label: 'Ishbilarmon', hint: 'Ofis va uchrashuvlar uchun' },
   zamonaviy: { label: 'Zamonaviy', hint: 'Shaffof va yorqin gardishlar' },
   nafis: { label: 'Nafis', hint: 'Yupqa metall, mayda bezaklar' },
   retro: { label: 'Retro', hint: 'Aviator va dumaloq shakllar' },
 } as const
-export type Style = keyof typeof STYLES
+export type Style = string
 
 /** hex: haqiqiy rangi. */
 export const COLORS = {

@@ -1,8 +1,9 @@
 import Link from 'next/link'
+import { styles } from '@/lib/styles.ts'
 import { notFound } from 'next/navigation'
 import { ActionForm } from '@/components/ActionForm.tsx'
 import { requireAdmin } from '@/lib/auth.ts'
-import { COLORS, GENDERS, KINDS, SHAPES, STYLES } from '@/lib/const.ts'
+import { COLORS, GENDERS, KINDS, SHAPES } from '@/lib/const.ts'
 import { all, one, type Frame, type FrameImage } from '@/lib/db.ts'
 import { frameTitle } from '@/lib/frame.ts'
 import { deleteFrame, mainImage, removeImage, saveFrame } from '../../../actions.ts'
@@ -61,7 +62,7 @@ export default async function FrameEdit({ params, searchParams }: { params: Prom
           <label className="field"><span>Rangi</span><select name="color" defaultValue={f?.color}><Options of={COLORS} /></select></label>
           <label className="field"><span>Kim uchun</span><select name="gender" defaultValue={f?.gender}><Options of={GENDERS} /></select></label>
           <label className="field"><span>Bo‘limi</span><select name="kind" defaultValue={f?.kind}><Options of={KINDS} /></select></label>
-          <label className="field"><span>Uslubi</span><select name="style" defaultValue={f?.style}><option value="">Belgilanmagan</option><Options of={STYLES} /></select></label>
+          <label className="field"><span>Uslubi</span><select name="style" defaultValue={f?.style}><option value="">Belgilanmagan</option><Options of={styles()} /></select></label>
           <label className="field"><span>Materiali</span><input name="material" maxLength={60} placeholder="Metall, atsetat, plastik" defaultValue={f?.material} /></label>
           <fieldset className="span-all sizes">
             <legend>O‘lchami, mm. Oyoqchaning ichki tomonida yozilgan, masalan 52-18-140</legend>

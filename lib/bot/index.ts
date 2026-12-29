@@ -4,6 +4,7 @@ import { cut, FLOW } from '../const.ts'
 import { all, one, run, setSetting, settings, type Call } from '../db.ts'
 import { call, cleanError, flushCards, notifyOrder, seenChat, tellCustomers, TgError, token } from '../telegram.ts'
 import { edit, openAsk, signature, type Msg, type Press, type Tap } from './core.ts'
+import { guestContact, guestStart, START } from '../guest.ts'
 import { follow, greet } from './customer.ts'
 import { answerPrice, fillDraft, pressDraft, pressGoods, takePhoto, tellSoldOut } from './goods.ts'
 import { COMMANDS, openMenu, pressSale, refreshCalls, search } from './menu.ts'
@@ -56,6 +57,8 @@ async function message(m: Msg) {
   const [cmd, arg = ''] = text.split(/\s+/)
   const command = /^\/([a-z]+)(@\w+)?$/i.exec(cmd)?.[1].toLowerCase()
   const direct = c.type === 'private'
+  if (command === 'start' && direct && arg.startsWith(START)) return guestStart(c.id, arg.slice(START.length))
+  if (m.contact && direct) return guestContact(c.id, m.contact)
   if (command === 'start' && arg && direct && (await follow(c.id, arg))) return
   if (String(c.id) !== settings().tg_chat_id) return void (direct && (await greet(c.id)))
 

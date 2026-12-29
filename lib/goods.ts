@@ -1,9 +1,10 @@
 // Tovar ustidagi amallar. Admin panel ham, Telegram bot ham shu qoidalar bilan ishlaydi.
-import { GENDERS, has, KINDS, money, slugify, STYLES, type Color, type Gender, type Kind, type Shape, type Style } from './const.ts'
+import { GENDERS, has, KINDS, money, slugify, type Color, type Gender, type Kind, type Shape, type Style } from './const.ts'
 import { all, FRAME_CARD_SQL, now, one, run, tx, type Frame, type FrameCard } from './db.ts'
 import { frameTitle } from './frame.ts'
 import { deleteFrameImage, saveFrameImage } from './images.ts'
 import { Stop } from './orders.ts'
+import { styles } from './styles.ts'
 
 export type FrameInput = {
   name: string; brand: string; code: string; price: number; old_price: number; stock: number
@@ -93,7 +94,7 @@ export function bulkFrames(ids: number[], op: BulkOp, value: string): string {
         return each('stock = ?, low_told = ?', n, n ? 0 : 1)
       case 'tur': if (!has(KINDS, value)) throw new Stop('Bo‘limni tanlang.'); return each('kind = ?', value)
       case 'kim': if (!has(GENDERS, value)) throw new Stop('Kim uchunligini tanlang.'); return each('gender = ?', value)
-      case 'uslub': if (!has(STYLES, value)) throw new Stop('Uslubni tanlang.'); return each('style = ?', value)
+      case 'uslub': if (!has(styles(), value)) throw new Stop('Uslubni tanlang.'); return each('style = ?', value)
       case 'korsat': return each('active = 1')
       case 'yashir': return each('active = 0')
       case 'vitrina': run('UPDATE frames SET top = 0'); return each('top = 1')

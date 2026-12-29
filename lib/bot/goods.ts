@@ -1,5 +1,5 @@
 // Telegramdan tovar boshqarish: rasm yuborib yangi oprava qo'shish, narx, qoldiq va ko'rinish.
-import { COLORS, cut, GENDERS, has, KINDS, money, readSum, SHAPES, STYLES, type Color, type Gender, type Kind, type Shape, type Style } from '../const.ts'
+import { COLORS, cut, GENDERS, has, KINDS, money, readSum, SHAPES, type Color, type Gender, type Kind, type Shape } from '../const.ts'
 import { now, one, run } from '../db.ts'
 import { discount, frameTitle, readGoods, type GoodsDraft } from '../frame.ts'
 import { changeStock, getFrame, markSoldOutTold, newlySoldOut, setPrice, toggleFrame, writeFrame } from '../goods.ts'
@@ -7,6 +7,7 @@ import { ImageError } from '../images.ts'
 import { Stop } from '../orders.ts'
 import { saleText } from '../sale-rule.ts'
 import { liveSales, priceFrame, toggleSale, writeSale } from '../sales.ts'
+import { styles } from '../styles.ts'
 import { call, download, esc, publicSite, type Btn } from '../telegram.ts'
 import { ask, attempt, closeAsk, edit, say, type Msg, type Tap } from './core.ts'
 
@@ -15,7 +16,7 @@ const EXAMPLE = 'Terra Pro 6219 C12, 320000, 3 ta, 50-17-145'
 type Pick = 'shape' | 'color' | 'gender' | 'kind' | 'style'
 const PICKS: Record<Pick, { title: string; of: Record<string, string | { label: string }>; row: number }> = {
   shape: { title: 'Shaklini', of: SHAPES, row: 3 }, color: { title: 'Rangini', of: COLORS, row: 3 }, gender: { title: 'Kim uchunligini', of: GENDERS, row: 2 },
-  kind: { title: 'Bo‘limini', of: KINDS, row: 2 }, style: { title: 'Uslubini', of: STYLES, row: 2 },
+  kind: { title: 'Bo‘limini', of: KINDS, row: 2 }, style: { title: 'Uslubini', get of() { return styles() }, row: 2 },
 }
 type Data = { photos: string[]; group: string; goods: GoodsDraft; pick?: Pick }
 type Draft = { id: number; msg: number; data: Data }
@@ -36,7 +37,7 @@ function draftView({ id, data: { goods: g, photos, pick } }: Draft): { text: str
     '<b>📷 Yangi oprava</b>', '',
     `Nomi: ${g.name ? `<b>${esc(g.name)}</b>` : '…'}`, `Narxi: ${g.price ? `<b>${money(g.price)}</b>` : '…'}`, `Omborda: ${g.stock ?? 1} ta`,
     `Shakli: ${g.shape ? SHAPES[g.shape] : '…'}`, `Rangi: ${g.color ? COLORS[g.color].label : '…'}`, `Kim uchun: ${GENDERS[g.gender ?? 'uniseks']}`,
-    `Bo‘limi: ${KINDS[g.kind ?? 'optik']}`, `Uslubi: ${g.style ? STYLES[g.style].label : 'belgilanmagan'}`,
+    `Bo‘limi: ${KINDS[g.kind ?? 'optik']}`, `Uslubi: ${g.style ? (styles()[g.style]?.label ?? 'belgilanmagan') : 'belgilanmagan'}`,
     `O‘lchami: ${size}`, `Rasm: ${photos.length} ta`, '',
   ]
   const drop: Btn = { text: 'Bekor qilish', callback_data: `g:${id}:x`, style: 'danger' }
@@ -81,7 +82,7 @@ export async function takePhoto(m: Msg): Promise<boolean> {
     msg: 0, data: { photos: [], group, goods: {} },
   }
   if (d.data.photos.length < MAX_PHOTOS) d.data.photos.push(file)
-  if (m.caption) Object.assign(d.data.goods, readGoods(m.caption))
+  if (m.caption) Object.assign(d.data.goods, readGoods(m.caption, styles()))
   store(d)
   await showDraft(chat, d, false)
   return true
@@ -95,7 +96,7 @@ export async function fillDraft(m: Msg, text: string): Promise<boolean> {
   const missing = !goods.name || !goods.price
   const onlyPrice = !!goods.name && !goods.price && (readSum(text) ?? 0) >= 10_000
   if (!reply && !(missing && (/[,\n]/.test(text) || onlyPrice))) return false
-  Object.assign(goods, readGoods(text))
+  Object.assign(goods, readGoods(text, styles()))
   store(d)
   await showDraft(m.chat.id, d, true)
   return true
@@ -134,7 +135,7 @@ export async function pressDraft({ msg, answer }: Tap, [, rawId, op, value]: str
     else if (op === 'color' && has(COLORS, value)) d.data.goods.color = value as Color
     else if (op === 'gender' && has(GENDERS, value)) d.data.goods.gender = value as Gender
     else if (op === 'kind' && has(KINDS, value)) d.data.goods.kind = value as Kind
-    else if (op === 'style' && has(STYLES, value)) d.data.goods.style = value as Style
+    else if (op === 'style' && has(styles(), value)) d.data.goods.style = value
     delete d.data.pick
   }
   store(d)

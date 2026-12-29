@@ -2,7 +2,8 @@
 import { has, money } from './const.ts'
 import { all, FRAME_CARD_SQL, now, one, run, type Frame, type FrameCard, type Lens } from './db.ts'
 import { Stop } from './orders.ts'
-import { cutPrice, fits, fitsLens, saleIds, saleState, saleText, TARGETS, TARGET_VALUES, type Sale } from './sale-rule.ts'
+import { cutPrice, fits, fitsLens, saleIds, saleState, saleText, TARGETS, TARGET_VALUES, type Sale, type Target } from './sale-rule.ts'
+import { styles } from './styles.ts'
 
 export type Priced<T> = T & { sale: Sale | null }
 
@@ -36,11 +37,12 @@ export function covered(s: Sale): string {
   if (s.target === 'linza') return `${all<{ id: number }>('SELECT id FROM lenses WHERE active = 1').filter((l) => fitsLens(s, l.id)).length} ta linza`
   return `${all<FrameCard>(`${FRAME_CARD_SQL} WHERE f.active = 1`).filter((f) => fits(s, f)).length} ta oprava`
 }
+const valuesOf = (target: Target) => (target === 'uslub' ? styles() : TARGET_VALUES[target])
 export function targetText(s: Sale): string {
   if (s.target === 'hammasi') return TARGETS.hammasi
   if (s.target === 'tanlangan') return `${saleIds(s.target_value).length} ta tanlangan oprava`
   if (s.target === 'linza') return s.target_value ? 'Tanlangan linza' : 'Hamma linzalar'
-  const v = TARGET_VALUES[s.target]?.[s.target_value]
+  const v = valuesOf(s.target)?.[s.target_value]
   return `${TARGETS[s.target]}: ${typeof v === 'object' ? v.label : v ?? s.target_value}`
 }
 
@@ -48,7 +50,7 @@ export type SaleInput = Omit<Sale, 'id' | 'created_at'>
 export function writeSale(id: number | null, v: SaleInput): number {
   if (!has(TARGETS, v.target)) throw new Stop('Nimaga chegirma berishni tanlang.')
   if (v.kind === 'foiz' ? !(v.value >= 1 && v.value <= 90) : !(v.value >= 1000)) throw new Stop(v.kind === 'foiz' ? 'Foiz 1 dan 90 gacha bo‘ladi.' : 'Summani to‘liq yozing, masalan 20000.')
-  const list = TARGET_VALUES[v.target]
+  const list = valuesOf(v.target)
   if (list ? !has(list, v.target_value) : v.target === 'brend' && !v.target_value) throw new Stop(`${TARGETS[v.target]}ni tanlang.`)
   if (v.target === 'tanlangan') {
     const ids = saleIds(v.target_value).slice(0, HOW_MANY)

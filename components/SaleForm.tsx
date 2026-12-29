@@ -7,16 +7,16 @@ import { ActionForm } from './ActionForm.tsx'
 
 export type PickFrame = SaleItem & { title: string; price: number; image: string | null }
 export type PickLens = { id: number; name: string; price: number }
-type Props = { sale?: Sale; frames: PickFrame[]; lenses: PickLens[]; brands: string[]; ids?: string }
+type Props = { sale?: Sale; frames: PickFrame[]; lenses: PickLens[]; brands: string[]; styles: Record<string, { label: string }>; ids?: string }
 
 /** Chegirma formasi: nimaga tushishi va yangi narx saqlashdan oldin ko'rinadi. */
-export function SaleForm({ sale, frames, lenses, brands, ids = '' }: Props) {
+export function SaleForm({ sale, frames, lenses, brands, styles, ids = '' }: Props) {
   const [target, setTarget] = useState<Target>(sale?.target ?? (ids ? 'tanlangan' : 'hammasi'))
   const [value, setValue] = useState(sale?.target_value ?? ids)
   const [kind, setKind] = useState<SaleKind>(sale?.kind ?? 'foiz')
   const [amount, setAmount] = useState(sale ? String(sale.value) : '20')
   const [find, setFind] = useState('')
-  const list = target === 'brend' ? Object.fromEntries(brands.map((b) => [b, b])) : TARGET_VALUES[target]
+  const list = target === 'brend' ? Object.fromEntries(brands.map((b) => [b, b])) : target === 'uslub' ? styles : TARGET_VALUES[target]
   const at = list && !(value in list) ? Object.keys(list)[0] ?? '' : value
   const picked = target === 'tanlangan' ? saleIds(value) : []
   const rule = { kind, value: Number(amount.replace(/[\s\u00a0]/g, '')) || 0, target, target_value: at }

@@ -4,9 +4,10 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import readExcel from 'read-excel-file/node'
-import { COLORS, GENDERS, KINDS, money, SHAPES, slugify, STYLES } from '../lib/const.ts'
+import { COLORS, GENDERS, KINDS, money, SHAPES, slugify } from '../lib/const.ts'
 import { now, one, run, tx } from '../lib/db.ts'
 import { deleteFrameImage, saveFrameImage } from '../lib/images.ts'
+import { styles } from '../lib/styles.ts'
 
 const DIR = process.env.TOVARLAR_DIR || 'tovarlar'
 const WRITE = process.argv.includes('--yukla')
@@ -62,7 +63,7 @@ for (const r of sheet('opravalar')) {
   const gender = norm(g) ? pick(GENDERS, g) : 'uniseks'
   const [k, st] = [r.get('bolim'), r.get('uslub')]
   const kind = norm(k) ? (norm(k).startsWith('quyosh') ? 'quyosh' : pick(KINDS, k)) : 'optik'
-  const style = norm(st) ? pick(STYLES, st) : ''
+  const style = norm(st) ? pick(styles(), st) : ''
   const size = norm(r.get('olchami')).match(/^(\d{2})\D+(\d{1,2})\D+(\d{2,3})$/)?.slice(1).map(Number)
   if (!code) bad.push('kod yo‘q')
   else if (seen.has(norm(code))) bad.push('bu kod yuqorida ham bor')

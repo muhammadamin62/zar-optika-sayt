@@ -7,6 +7,7 @@ import { all, FRAME_CARD_SQL, type FrameCard, type Lens } from '@/lib/db.ts'
 import { frameTitle } from '@/lib/frame.ts'
 import { SALE_STATES, saleIds, saleState, saleText } from '@/lib/sale-rule.ts'
 import { allSales, brands, covered, targetText } from '@/lib/sales.ts'
+import { styles } from '@/lib/styles.ts'
 import { deleteSale, switchSale } from '../../actions.ts'
 
 export default async function Sales({ searchParams }: { searchParams: Promise<{ ids?: string; id?: string }> }) {
@@ -48,7 +49,7 @@ export default async function Sales({ searchParams }: { searchParams: Promise<{ 
       )}
       <section className="panel glass" id="yangi">
         <h2>{editing ? `“${editing.name}” chegirmasini o‘zgartirish` : 'Yangi chegirma'}</h2>
-        <SaleForm key={editing?.id ?? `yangi-${ids}`} sale={editing} ids={ids} frames={frames} lenses={lenses} brands={brands()} />
+        <SaleForm key={editing?.id ?? `yangi-${ids}`} sale={editing} ids={ids} frames={frames} lenses={lenses} brands={brands()} styles={styles()} />
         {editing && <p><Link href="/admin/chegirmalar#yangi">Buning o‘rniga yangisini qo‘shish</Link></p>}
       </section>
     </>

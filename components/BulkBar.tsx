@@ -2,7 +2,7 @@
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, useTransition } from 'react'
 import { bulkSave, type Result } from '@/app/admin/actions.ts'
-import { GENDERS, KINDS, STYLES } from '@/lib/const.ts'
+import { GENDERS, KINDS } from '@/lib/const.ts'
 
 const OPS: Record<string, { label: string; hint?: string; list?: Record<string, string | { label: string }> }> = {
   chegirma: { label: 'Chegirma berish' },
@@ -11,7 +11,7 @@ const OPS: Record<string, { label: string; hint?: string; list?: Record<string, 
   qoldiq: { label: 'Qoldig‘ini qo‘yish', hint: 'nechta' },
   tur: { label: 'Bo‘limini o‘zgartirish', list: KINDS },
   kim: { label: 'Kim uchunligini o‘zgartirish', list: GENDERS },
-  uslub: { label: 'Uslubini o‘zgartirish', list: STYLES },
+  uslub: { label: 'Uslubini o‘zgartirish' },
   vitrina: { label: 'Bosh sahifa vitrinasiga chiqarish' },
   korsat: { label: 'Saytda ko‘rsatish' },
   yashir: { label: 'Saytdan yashirish' },
@@ -19,7 +19,7 @@ const OPS: Record<string, { label: string; hint?: string; list?: Record<string, 
 const boxes = () => [...document.querySelectorAll<HTMLInputElement>('input[data-pick]')]
 
 /** Ro'yxatda belgilangan opravalar bilan birdan ishlash. Hech narsa belgilanmasa, panel ko'rinmaydi. */
-export function BulkBar() {
+export function BulkBar({ styles }: { styles: Record<string, { label: string }> }) {
   const router = useRouter()
   const [ids, setIds] = useState<string[]>([])
   const [op, setOp] = useState('chegirma')
@@ -33,7 +33,7 @@ export function BulkBar() {
     return () => document.removeEventListener('change', on)
   }, [])
   const mark = (on: boolean) => { boxes().forEach((b) => (b.checked = on)); setState({}); read() }
-  const { hint, list } = OPS[op]
+  const { hint, list = op === 'uslub' ? styles : undefined } = OPS[op]
 
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()

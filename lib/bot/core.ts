@@ -8,7 +8,7 @@ import type { Status } from '../const.ts'
 export type Chat = { id: number; type: string; title?: string; first_name?: string; last_name?: string; username?: string }
 type File = { file_id: string }
 export type Msg = {
-  message_id: number; chat: Chat; from?: { first_name?: string }; text?: string; caption?: string
+  message_id: number; chat: Chat; contact?: { phone_number: string; user_id?: number }; from?: { first_name?: string }; text?: string; caption?: string
   photo?: File[]; document?: File & { mime_type?: string }; media_group_id?: string; reply_to_message?: { message_id: number }
 }
 export type Press = { id: string; from: { first_name?: string }; message?: Msg; data?: string }

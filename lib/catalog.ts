@@ -1,9 +1,10 @@
 // Katalog so'rovlari: filtr, qidiruv, bir modelning boshqa ranglari va o'xshash opravalar.
-import { COLORS, FACES, GENDERS, has, KINDS, PRICE_RANGES, SHAPES, SIZES, sizeOf, STYLES, type Color, type Shape, type Style } from './const.ts'
+import { COLORS, FACES, GENDERS, has, KINDS, PRICE_RANGES, SHAPES, SIZES, sizeOf, type Color, type Shape } from './const.ts'
 import { all, FRAME_CARD_SQL, type Frame, type FrameCard, type Lens } from './db.ts'
 import { discount, frameTitle, matchWord, type CardData } from './frame.ts'
 import { RU } from './ru.ts'
 import { priceFrames, priceLenses, type Priced } from './sales.ts'
+import { styles } from './styles.ts'
 import type { T } from './til.ts'
 
 export type Query = Record<string, string>
@@ -15,7 +16,7 @@ const NEW_DAYS = 14
 export function readQuery(sp: Params): Query {
   const q: Query = {}
   const take = (key: string, of: object) => { if (has(of, sp[key])) q[key] = sp[key] as string }
-  take('tur', KINDS); take('jins', GENDERS); take('yuz', FACES); take('uslub', STYLES); take('shakl', SHAPES); take('rang', COLORS); take('olcham', SIZES); take('narx', PRICE_RANGES)
+  take('tur', KINDS); take('jins', GENDERS); take('yuz', FACES); take('uslub', styles()); take('shakl', SHAPES); take('rang', COLORS); take('olcham', SIZES); take('narx', PRICE_RANGES)
   if (q.jins === 'uniseks') delete q.jins
   if (sp.tartib === 'arzon' || sp.tartib === 'qimmat') q.tartib = sp.tartib
   if (sp.chegirma === '1') q.chegirma = '1'
@@ -31,14 +32,14 @@ function matchRu(word: string): [string, string][] {
   const w = plainRu(word)
   if (w.length < 3 || !/[а-я]/.test(w)) return []
   const stem = w.length > 5 ? w.slice(0, -2) : w.slice(0, 4)
-  const from = (col: string, of: Record<string, string | { label: string }>): [string, string][] =>
-    Object.entries(of).flatMap(([k, v]) => (plainRu(RU[typeof v === 'string' ? v : v.label] ?? '').split(/[\s-]+/).some((x) => x.startsWith(stem)) ? [[col, k] as [string, string]] : []))
-  return [...from('shape', SHAPES), ...from('color', COLORS), ...from('style', STYLES), ...from('gender', GENDERS), ...from('kind', KINDS)]
+  const from = (col: string, of: Record<string, string | { label: string; label_ru?: string }>): [string, string][] =>
+    Object.entries(of).flatMap(([k, v]) => (plainRu((typeof v === 'object' && v.label_ru) || RU[typeof v === 'string' ? v : v.label] || '').split(/[\s-]+/).some((x) => x.startsWith(stem)) ? [[col, k] as [string, string]] : []))
+  return [...from('shape', SHAPES), ...from('color', COLORS), ...from('style', styles()), ...from('gender', GENDERS), ...from('kind', KINDS)]
 }
 /** Har bir so'z nomda, kodda, shaklda, rangda, uslubda yoki bo'limda uchrashi kerak: "qora dumaloq", "terra 6219", "детские". */
 export function wordsWhere(text: string): Cond {
   const conds = text.split(/\s+/).filter(Boolean).slice(0, 6).map((word): Cond => {
-    const m = matchWord(word)
+    const m = matchWord(word, styles())
     const keys = [...m.shape.map((k) => ['shape', k]), ...m.color.map((k) => ['color', k]), ...m.style.map((k) => ['style', k]), ...m.gender.map((k) => ['gender', k]), ...m.kind.map((k) => ['kind', k]), ...matchRu(word)]
     return {
       sql: `(f.brand || ' ' || f.name || ' ' || f.code LIKE ? ESCAPE '\\'${keys.map(([col]) => ` OR f.${col} = ?`).join('')})`,
@@ -116,7 +117,7 @@ export function overview(q: Record<string, string> = {}) {
   return {
     kids: face((f) => f.gender === 'bola'),
     sun: face((f) => f.kind === 'quyosh'),
-    styles: (Object.keys(STYLES) as Style[]).map((key) => ({ key, ...face((f) => f.style === key && inTab(f) && (!q.yuz || FACES[q.yuz].shapes.includes(f.shape))) })).filter((s) => s.count),
+    styles: Object.values(styles()).map((s) => ({ ...s, ...face((f) => f.style === s.key && inTab(f) && (!q.yuz || FACES[q.yuz].shapes.includes(f.shape))) })).filter((s) => s.count),
     goes,
     sale: list.some((f) => f.old_price > f.price),
   }

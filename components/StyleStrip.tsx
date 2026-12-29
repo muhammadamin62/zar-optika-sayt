@@ -1,9 +1,9 @@
 import Link from 'next/link'
-import { STYLES, type Style } from '@/lib/const.ts'
 import { getT } from '@/lib/til-server.ts'
+import type { StyleRow } from '@/lib/styles.ts'
 import { Glider } from './Glider.tsx'
 
-type Props = { value?: string; styles: { key: Style; count: number; image: string | null }[]; href: (style: string) => string }
+type Props = { value?: string; styles: (StyleRow & { count: number; image: string | null })[]; href: (style: string) => string }
 /** Yuzdan keyingi qadam: uslub. Har birida shu uslubdagi haqiqiy oprava turadi. */
 export async function StyleStrip({ value, styles, href }: Props) {
   if (styles.length < 2) return null
@@ -16,8 +16,8 @@ export async function StyleStrip({ value, styles, href }: Props) {
         {styles.map((s) => (
           <Link key={s.key} href={href(s.key)} className="style" scroll={false} aria-current={value === s.key ? 'true' : undefined}>
             <span className="tile">{s.image && <img src={`/rasm/${s.image}-s.webp`} alt="" width="700" height="525" loading="lazy" />}</span>
-            <strong>{t(STYLES[s.key].label)}</strong>
-            <small>{t(STYLES[s.key].hint)}</small>
+            <strong>{t.own(s.label, s.label_ru)}</strong>
+            {s.hint && <small>{t.own(s.hint, s.hint_ru)}</small>}
           </Link>
         ))}
       </div>
