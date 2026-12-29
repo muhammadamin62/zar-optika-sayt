@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
     { source: '/admin/:path*', headers: HIDDEN },
     { source: '/buyurtma/:path*', headers: HIDDEN },
     { source: '/yuz/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] },
+    // Beta havola telefon asosiy saytga yeta olishini shu rasm bilan tekshiradi (yonaltir.mjs).
+    { source: '/belgi-192.png', headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }] },
   ],
   experimental: {
     // Telefon rasmlari katta bo'ladi: bir martada bir nechta rasm yuklash uchun.
