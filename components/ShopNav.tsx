@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import { SoftLink } from './SoftLink.tsx'
 import { usePathname } from 'next/navigation'
 import { useCart } from '@/lib/cart.ts'
 import { useFavs } from '@/lib/saved.ts'
@@ -25,10 +25,10 @@ export function ShopNav({ place }: { place: 'top' | 'bottom' }) {
       {LINKS.map((l) => {
         const on = l.path === '/' ? at === '/' || at.startsWith('/oprava') : at.startsWith(l.path)
         return (
-          <Link key={l.href} href={l.href} aria-current={on ? 'page' : undefined}>
+          <SoftLink key={l.href} href={l.href} aria-current={on ? 'page' : undefined}>
             <span className="nav-icon"><Icon name={l.icon} />{count[l.path] > 0 && <span className="cart-count">{count[l.path]}</span>}</span>
             {t(l.label)}
-          </Link>
+          </SoftLink>
         )
       })}
     </nav>

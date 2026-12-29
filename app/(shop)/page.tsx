@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { SoftLink } from '@/components/SoftLink.tsx'
 import { styles as allStyles } from '@/lib/styles.ts'
 import { CallMe } from '@/components/CallMe.tsx'
 import { CatalogTools } from '@/components/CatalogTools.tsx'
@@ -59,7 +59,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         <Hero />
         <p className="lead">{t('Oprava tanlang, linza qo‘shing va umumiy narxni darhol ko‘ring. Buyurtmadan keyin o‘zimiz qo‘ng‘iroq qilamiz.')}</p>
         <div className="actions">
-          <Link href="#katalog" className="btn btn-main">{t('Opravalarni ko‘rish')}</Link>
+          <SoftLink href="#katalog" className="btn btn-main">{t('Opravalarni ko‘rish')}</SoftLink>
           <CallMe />
         </div>
       </section>
@@ -69,21 +69,21 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
       <section className="wrap catalog" id="katalog">
         <FaceStrip value={query.yuz} href={faceHref}>
           <StyleStrip value={query.uslub} styles={styles} href={(s) => toggle('uslub', s)} />
-          {(query.yuz || query.uslub) && <p className="match"><strong>{t('{n} ta topildi', { n: cards.length })}</strong><Link href="#royxat" className="btn btn-main">{t('Ko‘rish')}</Link></p>}
+          {(query.yuz || query.uslub) && <p className="match"><strong>{t('{n} ta topildi', { n: cards.length })}</strong><SoftLink href="#royxat" className="btn btn-main">{t('Ko‘rish')}</SoftLink></p>}
         </FaceStrip>
         <h2 id="royxat">{t('Opravalar')}</h2>
         <nav className="tabs-shop glass" aria-label={t('Bo‘limlar')}>
           <Glider at={tabAt} />
-          {TABS.map((tab) => <Link key={tab.label} href={tabHref(tab)} scroll={false} aria-current={(tab.value ?? '') === tabAt ? 'page' : undefined}>{t(tab.label)}</Link>)}
+          {TABS.map((tab) => <SoftLink key={tab.label} href={tabHref(tab)} scroll={false} aria-current={(tab.value ?? '') === tabAt ? 'page' : undefined}>{t(tab.label)}</SoftLink>)}
         </nav>
         <CatalogTools query={query} found={cards.length} sale={sale} styles={Object.values(allStyles()).map((s) => [s.key, t.own(s.label, s.label_ru)])} />
         <div className="shapes" role="group" aria-label={t('Oprava shakli')}>
           <Glider at={query.shakl ?? ''} />
           {(Object.keys(SHAPES) as Shape[]).map((s) => (
-            <Link key={s} href={toggle('shakl', s)} scroll={false} className="shape" aria-current={query.shakl === s ? 'true' : undefined}>
+            <SoftLink key={s} href={toggle('shakl', s)} scroll={false} className="shape" aria-current={query.shakl === s ? 'true' : undefined}>
               <ShapeIcon shape={s} />
               {t(SHAPES[s])}
-            </Link>
+            </SoftLink>
           ))}
         </div>
         {cards.length ? (

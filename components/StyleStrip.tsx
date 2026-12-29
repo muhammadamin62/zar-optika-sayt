@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { SoftLink } from './SoftLink.tsx'
 import { getT } from '@/lib/til-server.ts'
 import type { StyleRow } from '@/lib/styles.ts'
 import { Glider } from './Glider.tsx'
@@ -14,11 +14,11 @@ export async function StyleStrip({ value, styles, href }: Props) {
       <div className="style-row" role="group" aria-label={t('Uslub')}>
         <Glider at={value ?? ''} />
         {styles.map((s) => (
-          <Link key={s.key} href={href(s.key)} className="style" scroll={false} aria-current={value === s.key ? 'true' : undefined}>
+          <SoftLink key={s.key} href={href(s.key)} className="style" scroll={false} aria-current={value === s.key ? 'true' : undefined}>
             <span className="tile">{s.image && <img src={`/rasm/${s.image}-s.webp`} alt="" width="700" height="525" loading="lazy" />}</span>
             <strong>{t.own(s.label, s.label_ru)}</strong>
             {s.hint && <small>{t.own(s.hint, s.hint_ru)}</small>}
-          </Link>
+          </SoftLink>
         ))}
       </div>
     </div>

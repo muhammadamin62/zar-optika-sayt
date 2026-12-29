@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { SoftLink } from './SoftLink.tsx'
 import { FACES } from '@/lib/const.ts'
 import { getT } from '@/lib/til-server.ts'
 import { Glider } from './Glider.tsx'
@@ -39,7 +39,7 @@ export async function FaceStrip({ value, href, children }: { value?: string; hre
       <div className="face-row" role="group" aria-label={t('Yuz shakli')}>
         <Glider at={value ?? ''} />
         {Object.entries(FACES).map(([k, f]) => (
-          <Link key={k} href={href(k)} className="face" aria-current={value === k ? 'true' : undefined}>
+          <SoftLink key={k} href={href(k)} className="face" aria-current={value === k ? 'true' : undefined}>
             <span className="face-pic">
               <img src={`/yuz/${k}.webp`} alt="" width="480" height="576" loading="lazy" />
               <img src={`/yuz/${k}-taqilgan.webp`} alt="" width="480" height="576" loading="lazy" className="face-glasses" />
@@ -47,7 +47,7 @@ export async function FaceStrip({ value, href, children }: { value?: string; hre
             </span>
             <strong>{t(f.label).replace(/ yuz$| лицо$/, '')}</strong>
             <small>{t(LOOKS[k].hint)}</small>
-          </Link>
+          </SoftLink>
         ))}
       </div>
       {children}

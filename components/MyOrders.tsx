@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import { SoftLink } from './SoftLink.tsx'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState, useTransition } from 'react'
 import { findOrder, orderStates, type FormResult, type OrderState } from '@/app/(shop)/actions.ts'
@@ -58,10 +58,10 @@ export function MyOrders({ known }: { known: string[] }) {
               const s = states[o.token]
               return (
                 <li key={o.token}>
-                  <Link href={`/buyurtma/${o.token}`}>
+                  <SoftLink href={`/buyurtma/${o.token}`}>
                     <strong>№ {o.no}<small>{t.date(o.at)}</small></strong>
                     {s && <span className="order-state"><b data-ready={s.ready || undefined}>{s.status}</b>{s.pay && <i data-pay={s.payKey}>{s.pay}</i>}</span>}
-                  </Link>
+                  </SoftLink>
                 </li>
               )
             })}

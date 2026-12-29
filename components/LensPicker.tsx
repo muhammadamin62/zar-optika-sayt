@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import { SoftLink } from './SoftLink.tsx'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { cart } from '@/lib/cart.ts'
@@ -41,7 +41,7 @@ export function LensPicker({ frame, lenses, help }: { frame: { id: number; price
           <button type="button" className="btn btn-main" onClick={() => { cart.add(frame.id, lens); router.push('/savat') }}>{t('Buyurtma berish')}</button>
           <button type="button" className="btn" onClick={() => { cart.add(frame.id, lens); setAdded(true) }}>{t('Savatga qo‘shish')}</button>
         </div>
-        <p className="added" role="status">{added && <>{t('Savatga qo‘shildi.')} <Link href="/savat">{t('Savatni ochish')}</Link></>}</p>
+        <p className="added" role="status">{added && <>{t('Savatga qo‘shildi.')} <SoftLink href="/savat">{t('Savatni ochish')}</SoftLink></>}</p>
       </div>
     </div>
   )

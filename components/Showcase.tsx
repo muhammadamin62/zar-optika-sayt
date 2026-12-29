@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import { SoftLink } from './SoftLink.tsx'
 import { useState } from 'react'
 import { COLORS, SHAPES } from '@/lib/const.ts'
 import type { CardData } from '@/lib/frame.ts'
@@ -15,9 +15,9 @@ export function Showcase({ frames }: { frames: CardData[] }) {
   return (
     <section className="show wrap" aria-label={t('Yangi model')}>
       <div className="show-glass glass">
-        <Link href={`/oprava/${f.slug}`} className="show-stage" aria-label={t('{nom} sahifasini ochish', { nom: f.title })}>
+        <SoftLink href={`/oprava/${f.slug}`} className="show-stage" aria-label={t('{nom} sahifasini ochish', { nom: f.title })}>
           {frames.map((x, i) => <img key={x.id} src={`/rasm/${x.image}.webp`} alt="" width="1400" height="1050" data-on={i === at || undefined} />)}
-        </Link>
+        </SoftLink>
         <div className="show-text">
           <h2>{f.title}</h2>
           <p>{t(SHAPES[f.shape])}, {t(COLORS[f.color].label).toLowerCase()}</p>
@@ -31,7 +31,7 @@ export function Showcase({ frames }: { frames: CardData[] }) {
               ))}
             </div>
           )}
-          <Link href={`/oprava/${f.slug}`} className="btn btn-main">{t(f.kind === 'quyosh' ? 'Batafsil ko‘rish' : 'Linza tanlash')}</Link>
+          <SoftLink href={`/oprava/${f.slug}`} className="btn btn-main">{t(f.kind === 'quyosh' ? 'Batafsil ko‘rish' : 'Linza tanlash')}</SoftLink>
         </div>
       </div>
     </section>

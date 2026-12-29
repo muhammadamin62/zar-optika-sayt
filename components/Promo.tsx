@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { SoftLink } from './SoftLink.tsx'
 import { type Settings } from '@/lib/db.ts'
 import { liveSales } from '@/lib/sales.ts'
 import { saleText, type Sale } from '@/lib/sale-rule.ts'
@@ -20,11 +20,11 @@ export function Promo({ s, t }: { s: Settings; t: T }) {
     <div className="promo wrap">
       {own && <p>{own}</p>}
       {sale && (
-        <Link href={hrefOf(sale)}>
+        <SoftLink href={hrefOf(sale)}>
           <strong>{saleText(sale, t.money)}</strong>
           <span>{t.own(sale.name, sale.name_ru)}</span>
           {sale.ends_at && <small>{t('{sana} gacha', { sana: t.date(sale.ends_at) })}</small>}
-        </Link>
+        </SoftLink>
       )}
     </div>
   )

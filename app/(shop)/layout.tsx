@@ -1,8 +1,9 @@
-import Link from 'next/link'
+import { SoftLink } from '@/components/SoftLink.tsx'
 import { LangSwitch, TilProvider } from '@/components/Til.tsx'
 import { Promo } from '@/components/Promo.tsx'
 import { CallMe } from '@/components/CallMe.tsx'
 import { Sheen } from '@/components/Sheen.tsx'
+import { ImageRetry } from '@/components/ImageRetry.tsx'
 import { Wordmark } from '@/components/Wordmark.tsx'
 import { ShopNav } from '@/components/ShopNav.tsx'
 import { phoneView } from '@/lib/const.ts'
@@ -19,7 +20,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <Promo s={s} t={t} />
       <header className="top wrap">
         <div className="top-row glass glass-blur">
-          <Link href="/" className="brand">{s.shop_name}</Link>
+          <SoftLink href="/" className="brand">{s.shop_name}</SoftLink>
           <div className="top-side"><ShopNav place="top" /><LangSwitch /></div>
         </div>
       </header>
@@ -35,14 +36,15 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
           <div className="foot-links">
             {s.phone && <a href={`tel:${s.phone}`}>{phoneView(s.phone)}</a>}
             {s.tg_username && <a href={`https://t.me/${s.tg_username}`} target="_blank" rel="noreferrer">Telegram: @{s.tg_username}</a>}
-            <Link href="/buyurtmam">{t('Buyurtmam qayerda?')}</Link>
-            <Link href="/shartlar">{t('To‘lov, yetkazish va qaytarish')}</Link>
+            <SoftLink href="/buyurtmam">{t('Buyurtmam qayerda?')}</SoftLink>
+            <SoftLink href="/shartlar">{t('To‘lov, yetkazish va qaytarish')}</SoftLink>
           </div>
         </div>
         <div className="wrap"><Wordmark name={s.shop_name} /></div>
       </footer>
       <ShopNav place="bottom" />
       <Sheen />
+      <ImageRetry />
     </TilProvider>
   )
 }

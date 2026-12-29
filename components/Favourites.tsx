@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import { SoftLink } from './SoftLink.tsx'
 import { useEffect } from 'react'
 import type { CardData } from '@/lib/frame.ts'
 import { keepFavs, useFavs } from '@/lib/saved.ts'
@@ -21,7 +21,7 @@ export function Favourites({ cards }: { cards: CardData[] }) {
     return (
       <div className="empty glass">
         <p>{t('Hali hech narsa tanlanmagan. Yoqqan opravadagi yurakchani bosing, u shu yerda saqlanadi.')}</p>
-        <Link href="/#katalog" className="btn btn-main">{t('Opravalarni ko‘rish')}</Link>
+        <SoftLink href="/#katalog" className="btn btn-main">{t('Opravalarni ko‘rish')}</SoftLink>
       </div>
     )
   return <ul className="grid">{list.map((f) => <li key={f.id}><FrameCard f={f} eager /></li>)}</ul>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { styles } from '@/lib/styles.ts'
-import Link from 'next/link'
+import { SoftLink } from '@/components/SoftLink.tsx'
 import { notFound } from 'next/navigation'
 import { CallMe } from '@/components/CallMe.tsx'
 import { FrameCard } from '@/components/FrameCard.tsx'
@@ -47,7 +47,7 @@ export default async function FramePage({ params }: Props) {
           {f.lens_width && f.bridge && f.temple && <SizeGuide shape={f.shape} lens={f.lens_width} bridge={f.bridge} temple={f.temple} />}
         </div>
         <div className="product-info">
-          <Link href="/#katalog" className="back">{t('Barcha opravalar')}</Link>
+          <SoftLink href="/#katalog" className="back">{t('Barcha opravalar')}</SoftLink>
           <h1>{title}</h1>
           <p className="product-price">{t.money(f.price)}{off > 0 && <> <s>{t.money(f.old_price)}</s> <span className="off">−{off}%</span></>}</p>
           {f.sale && <p className="deal"><strong>{t.own(f.sale.name, f.sale.name_ru)}</strong>{f.sale.ends_at && `, ${t('{sana} gacha', { sana: t.date(f.sale.ends_at) })}`}</p>}
@@ -57,10 +57,10 @@ export default async function FramePage({ params }: Props) {
               <p>{t('Rangi')}: <strong>{t(COLORS[f.color].label)}</strong></p>
               <div>
                 {family.map((c) => (
-                  <Link key={c.id} href={`/oprava/${c.slug}`} aria-label={`${t('Rangi')}: ${t(COLORS[c.color].label)}`} aria-current={c.id === f.id ? 'true' : undefined}>
+                  <SoftLink key={c.id} href={`/oprava/${c.slug}`} aria-label={`${t('Rangi')}: ${t(COLORS[c.color].label)}`} aria-current={c.id === f.id ? 'true' : undefined}>
                     <span className="tile">{c.image && <img src={`/rasm/${c.image}-s.webp`} alt="" width="140" height="105" />}</span>
                     {t(COLORS[c.color].label)}
-                  </Link>
+                  </SoftLink>
                 ))}
               </div>
             </div>
@@ -72,7 +72,7 @@ export default async function FramePage({ params }: Props) {
           <dl className="specs">
             {sun && <div><dt>{t('Turi')}</dt><dd>{t(KINDS.quyosh)}</dd></div>}
             <div><dt>{t('Shakli')}</dt><dd>{t(SHAPES[f.shape])}</dd></div>
-            {style && <div><dt>{t('Uslubi')}</dt><dd><Link href={`/?uslub=${f.style}#royxat`}>{t.own(style.label, style.label_ru)}</Link></dd></div>}
+            {style && <div><dt>{t('Uslubi')}</dt><dd><SoftLink href={`/?uslub=${f.style}#royxat`}>{t.own(style.label, style.label_ru)}</SoftLink></dd></div>}
             <div><dt>{t('Rangi')}</dt><dd><i className="dot" style={{ background: COLORS[f.color].hex }} />{t(COLORS[f.color].label)}</dd></div>
             {f.material && <div><dt>{t('Materiali')}</dt><dd>{t(f.material)}</dd></div>}
             <div><dt>{t('Kim uchun')}</dt><dd>{t(GENDERS[f.gender])}</dd></div>
@@ -81,7 +81,7 @@ export default async function FramePage({ params }: Props) {
             <h2>{t('Qaysi yuzga yarashadi')}</h2>
             <ul>
               {facesFor(f.shape).map((k) => (
-                <li key={k}><Link href={`/?yuz=${k}#katalog`}><img src={`/yuz/${k}-taqilgan.webp`} alt="" width="480" height="576" loading="lazy" />{t(FACES[k].label).replace(/ yuz$| лицо$/, '')}</Link></li>
+                <li key={k}><SoftLink href={`/?yuz=${k}#katalog`}><img src={`/yuz/${k}-taqilgan.webp`} alt="" width="480" height="576" loading="lazy" />{t(FACES[k].label).replace(/ yuz$| лицо$/, '')}</SoftLink></li>
               ))}
             </ul>
           </div>

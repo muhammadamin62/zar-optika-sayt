@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import { SoftLink } from './SoftLink.tsx'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, useTransition } from 'react'
 import { createOrder } from '@/app/(shop)/actions.ts'
@@ -47,7 +47,7 @@ export function Checkout({ frames, lenses, deliveryInfo }: { frames: F[]; lenses
     return (
       <div className="empty glass">
         <p>{t(taken || allGone ? 'Savatdagi oprava sotuvdan olingan. Boshqasini tanlang.' : 'Savat bo‘sh. Avval oprava tanlang.')}</p>
-        <Link href="/#katalog" className="btn btn-main">{t('Opravalarni ko‘rish')}</Link>
+        <SoftLink href="/#katalog" className="btn btn-main">{t('Opravalarni ko‘rish')}</SoftLink>
       </div>
     )
 
@@ -95,9 +95,9 @@ export function Checkout({ frames, lenses, deliveryInfo }: { frames: F[]; lenses
             const mode = modes[i.key]
             return (
               <li key={i.key} className="line glass">
-                <Link href={`/oprava/${i.frame.slug}`} className="tile">
+                <SoftLink href={`/oprava/${i.frame.slug}`} className="tile">
                   {i.frame.image && <img src={`/rasm/${i.frame.image}-s.webp`} alt="" width="160" height="120" />}
-                </Link>
+                </SoftLink>
                 <div className="line-main">
                   <div className="line-head">
                     <h2>{i.frame.name}</h2>
@@ -161,7 +161,7 @@ export function Checkout({ frames, lenses, deliveryInfo }: { frames: F[]; lenses
         </div>
         {error && <p className="error" id="xato" role="alert">{error.text}</p>}
         <button className="btn btn-main" disabled={busy}>{t(busy ? 'Yuborilmoqda…' : 'Buyurtma berish')}</button>
-        <p className="fine"><Link href="/shartlar">{t('To‘lov va qaytarish shartlari')}</Link></p>
+        <p className="fine"><SoftLink href="/shartlar">{t('To‘lov va qaytarish shartlari')}</SoftLink></p>
         <CallMe topic="Savatdagi buyurtma bo‘yicha savol" label="Savolim bor, qo‘ng‘iroq qiling" className="link" />
       </aside>
     </form>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { SoftLink } from '@/components/SoftLink.tsx'
 import { AutoRefresh } from '@/components/AdminNav.tsx'
 import { GuestLeave, GuestLogin } from '@/components/GuestLogin.tsx'
 import { MyOrders } from '@/components/MyOrders.tsx'
@@ -29,10 +29,10 @@ export default async function MyOrdersPage() {
                   const p = payState(o.total, paidSum(o.id))
                   return (
                     <li key={o.id}>
-                      <Link href={`/buyurtma/${o.token}`}>
+                      <SoftLink href={`/buyurtma/${o.token}`}>
                         <strong>№ {orderNo(o.id)}<small>{t.date(o.created_at)}</small><small>{t.money(o.total)}</small></strong>
                         <span className="order-state"><b data-ready={o.status === 'tayyor' || undefined}>{t(STATUSES[o.status].label)}</b>{o.status !== 'bekor' && <i data-pay={p.key}>{t(p.text, { n: p.percent })}</i>}</span>
-                      </Link>
+                      </SoftLink>
                     </li>
                   )
                 })}
