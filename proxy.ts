@@ -15,6 +15,7 @@ export function proxy(req: NextRequest) {
     `style-src 'self' 'unsafe-inline'`, // komponentlardagi style={{…}} uchun
     `img-src 'self' data: blob:`,
     `font-src 'self'`,
+    `worker-src 'self'`, // yuzni o'lchash (public/yuz/olchov)
     `connect-src 'self'${dev ? ' ws: wss:' : ''}`,
     `object-src 'none'`, `base-uri 'none'`, `form-action 'self'`, `frame-ancestors 'none'`,
   ].join('; ')

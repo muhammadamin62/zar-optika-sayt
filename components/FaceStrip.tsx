@@ -1,6 +1,7 @@
 import { SoftLink } from './SoftLink.tsx'
 import { FACES } from '@/lib/const.ts'
 import { getT } from '@/lib/til-server.ts'
+import { FaceScan } from './FaceScan.tsx'
 import { Glider } from './Glider.tsx'
 
 /** hint: odam oynaga qarab o'zini topsin. line: rasmdagi yuzning chizig'i (100 × 120). */
@@ -33,8 +34,11 @@ export async function FaceStrip({ value, href, children }: { value?: string; hre
   return (
     <div className="faces glass">
       <div className="faces-head">
-        <h2>{t('Yuzingiz qaysi biriga o‘xshaydi?')}</h2>
-        <p>{t('Sochingizni yig‘ib, oynaga to‘g‘ri qarang va o‘xshaganini bosing. Sizga yarashadigan opravalar qoladi.')}</p>
+        <div>
+          <h2>{t('Yuzingiz qaysi biriga o‘xshaydi?')}</h2>
+          <p>{t('Sochingizni yig‘ib, oynaga to‘g‘ri qarang va o‘xshaganini bosing. Sizga yarashadigan opravalar qoladi.')}</p>
+        </div>
+        <FaceScan hrefs={Object.fromEntries(Object.keys(FACES).map((k) => [k, value === k ? '#royxat' : href(k)]))} />
       </div>
       <div className="face-row" role="group" aria-label={t('Yuz shakli')}>
         <Glider at={value ?? ''} />
