@@ -9,13 +9,14 @@ const dev = process.env.NODE_ENV !== 'production'
  */
 export function proxy(req: NextRequest) {
   const nonce = randomBytes(16).toString('base64')
+  // wasm-unsafe-eval: faqat WebAssembly uchun (yuzni o'lchash eski iPhone'da sahifaning o'zida ishlaydi). Matndan kod yasash (eval) baribir taqiqlangan.
   const csp = [
     `default-src 'self'`,
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? ` 'unsafe-eval'` : ''}`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'wasm-unsafe-eval'${dev ? ` 'unsafe-eval'` : ''}`,
     `style-src 'self' 'unsafe-inline'`, // komponentlardagi style={{…}} uchun
     `img-src 'self' data: blob:`,
     `font-src 'self'`,
-    `worker-src 'self'`, // yuzni o'lchash (public/yuz/olchov)
+    `worker-src 'self'`, // yuzni o'lchash (public/yuz/olchov-2)
     `connect-src 'self'${dev ? ' ws: wss:' : ''}`,
     `object-src 'none'`, `base-uri 'none'`, `form-action 'self'`, `frame-ancestors 'none'`,
   ].join('; ')

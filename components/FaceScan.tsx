@@ -6,7 +6,8 @@ import { Icon } from './Icon.tsx'
 import { useT } from './Til.tsx'
 
 // Kamera oynasi faqat tugma bosilganda yuklanadi.
-const load = () => import('./FaceRoom.tsx').then((m) => m.FaceRoom)
+const open = () => import('./FaceRoom.tsx').then((m) => m.FaceRoom)
+const load = () => open().catch(() => new Promise((r) => setTimeout(r, 1200)).then(open)) // aloqa uzilsa, yana bir urinadi
 const FaceRoom = dynamic(load, { ssr: false, loading: () => <div className="scan-stage" /> })
 
 /** hrefs: har yuz shakli uchun katalog havolasi. */

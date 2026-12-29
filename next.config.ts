@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     { source: '/admin/:path*', headers: HIDDEN },
     { source: '/buyurtma/:path*', headers: HIDDEN },
     // Yuzni o'lchaydigan dastur faqat saytning o'ziga ulana oladi: kamera tasviri tashqariga chiqmaydi.
-    { source: '/yuz/olchov/:path*', headers: [{ key: 'Content-Security-Policy', value: `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'` }] },
+    { source: '/yuz/olchov-2/:path*', headers: [{ key: 'Content-Security-Policy', value: `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'` }] },
     { source: '/yuz/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] },
     // Beta havola telefon asosiy saytga yeta olishini shu rasm bilan tekshiradi (yonaltir.mjs).
     { source: '/belgi-192.png', headers: [{ key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' }] },
